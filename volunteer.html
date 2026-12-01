@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer | Macclesfield Tamil Sangam</title>
+<meta name="description" content="Macclesfield Tamil Sangam – bringing the Tamil community of Macclesfield and Cheshire together through culture, language, festivals and friendship.">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-title="volunteerNav">
+<div id="site-header"></div>
+<main>
+<section class="page-head" id="pageHead" style="--bg:url('/assets/img/photos/temple-gateway-glow-hd.jpg')">
+  <div class="wrap"><h1 data-t="volTitle"></h1><p data-t="volLead"></p></div>
+</section>
+<section>
+  <div class="wrap contact-grid" style="align-items:start">
+    <div>
+      <h2 class="sec-title" style="font-size:1.7rem" data-t="volWhy"></h2>
+      <ul class="ticks"><li data-t="volW1"></li><li data-t="volW2"></li><li data-t="volW3"></li><li data-t="volW4"></li></ul>
+      <img src="assets/img/photos/temple-courtyard-hd.jpg" alt="" loading="lazy" style="border-radius:14px;width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:18px">
+    </div>
+    <form class="box" name="volunteer" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="volForm">
+      <input type="hidden" name="form-name" value="volunteer">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <h3 data-t="volFormTitle"></h3>
+      <label for="vn" data-t="fName"></label><input id="vn" name="name" required autocomplete="name">
+      <div class="row">
+        <div><label for="ve" data-t="fEmail"></label><input id="ve" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="vp" data-t="fPhone"></label><input id="vp" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <fieldset class="checks" id="volAreas"><legend data-t="volAreas"></legend>
+        <label class="check"><input type="checkbox" name="help_with" value="Event set-up & running"> <span data-t="va1"></span></label>
+        <label class="check"><input type="checkbox" name="help_with" value="Food & refreshments"> <span data-t="va2"></span></label>
+        <label class="check"><input type="checkbox" name="help_with" value="Cultural programmes"> <span data-t="va3"></span></label>
+        <label class="check"><input type="checkbox" name="help_with" value="Teaching Tamil classes"> <span data-t="va4"></span></label>
+        <label class="check"><input type="checkbox" name="help_with" value="Photography & social media"> <span data-t="va5"></span></label>
+        <label class="check"><input type="checkbox" name="help_with" value="Fundraising & sponsorship"> <span data-t="va6"></span></label>
+      </fieldset>
+      <label for="va" data-t="volAvail"></label>
+      <select id="va" name="availability">
+        <option value="Weekends" data-t="av1"></option><option value="Weekday evenings" data-t="av2"></option>
+        <option value="Event days only" data-t="av3"></option><option value="Flexible" data-t="av4"></option>
+      </select>
+      <label for="vm" data-t="anything"></label><textarea id="vm" name="message" rows="3"></textarea>
+      <button class="btn" type="submit" id="vsend" data-t="sendVolunteer"></button>
+      <div class="form-msg hidden" id="vmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/volunteer.js"></script>
+</body>
+</html>

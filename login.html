@@ -29,6 +29,14 @@
       <p style="margin-top:16px;font-size:.92rem"><a class="link" href="#" id="forgotLink" data-t="forgot"></a></p>
       <p style="margin-top:6px;font-size:.92rem"><span data-t="noAccount"></span> <a class="link" href="join.html" data-t="join"></a></p>
     </form>
+    <form class="box hidden" id="resetForm" novalidate>
+      <h3 data-t="resetTitle"></h3>
+      <p style="color:var(--muted);margin-top:0" data-t="resetLead"></p>
+      <label for="re" data-t="fEmail"></label><input id="re" type="email" required autocomplete="email">
+      <button class="btn" type="submit" id="rbtn" data-t="sendResetLink"></button>
+      <div class="form-msg hidden" id="rmsg" role="status"></div>
+      <p style="margin-top:16px;font-size:.92rem"><a class="link" href="login.html" id="backLogin" data-t="backToLogin"></a></p>
+    </form>
   </div>
 </section>
 </main>

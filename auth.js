@@ -38,9 +38,11 @@
       save({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_at: +h.get('expires_at') || Math.floor(Date.now() / 1000) + 3600, user: null });
       recovery = h.get('type') === 'recovery';
       history.replaceState(null, '', location.pathname + location.search);
-    } else if (h.get('error_description')) {
-      sessionStorage.setItem('mts-auth-error', h.get('error_description'));
+    } else if (h.get('error_description') || h.get('error')) {
+      const expired = /expired|invalid|otp/i.test((h.get('error_code') || '') + ' ' + (h.get('error_description') || ''));
+      sessionStorage.setItem('mts-auth-error', expired ? 'LINK_EXPIRED' : (h.get('error_description') || h.get('error')));
       history.replaceState(null, '', location.pathname + location.search);
+      if (expired && !/login\.html$/.test(location.pathname)) location.replace('/login.html?reset=1');
     }
   })();
 
@@ -81,7 +83,15 @@
     },
     async signUp(email, password, meta) {
       const redirect = encodeURIComponent(location.origin + '/account.html');
-      const d = await call('/auth/v1/signup?redirect_to=' + redirect, { method: 'POST', body: { email, password, data: meta } });
+      let d;
+      try { d = await call('/auth/v1/signup?redirect_to=' + redirect, { method: 'POST', body: { email, password, data: meta } }); }
+      catch (e) {
+        if (e.code === 'user_already_exists' || /already (been )?registered|already exists/i.test(e.message)) e.code = 'user_already_exists';
+        throw e;
+      }
+      /* with "Confirm email" on, Supabase hides existing accounts by returning a user with no identities */
+      const u = d && (d.user || d);
+      if (u && Array.isArray(u.identities) && u.identities.length === 0) throw Object.assign(new Error('User already registered'), { code: 'user_already_exists' });
       if (d && d.access_token) save(fromToken(d));       // email confirmation switched off
       return { needsConfirm: !(d && d.access_token) };
     },

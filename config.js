@@ -14,12 +14,29 @@ window.MTS_CONFIG = {
   address: { en: "Macclesfield, Cheshire, United Kingdom", ta: "மெக்கல்ஸ்ஃபீல்ட், செஷயர், ஐக்கிய இராச்சியம்" },
 
   phone:     "",   // e.g. "+44 7123 456789"
-  email:     "",   // e.g. "info@mtauk.org"
+  email:     "info@mtauk.org",
   whatsapp:  "",   // number with country code, no + or spaces, e.g. "447123456789"
   facebook:  "",   // full link to the Facebook page
   twitter:   "",   // full link to the X / Twitter page
   instagram: "",   // full link to the Instagram page
   youtube:   "",   // full link to the YouTube channel
+  linkedin:  "",   // full link to the LinkedIn page (if there is one)
+  whatsappCommunity: "",   // WhatsApp Community / group invite link, e.g. "https://chat.whatsapp.com/AbCdEf..."
+
+  /* Tamil classes — shown on the Tamil Classes page. Leave "" for "To be announced". */
+  tamilClasses: {
+    day:   "",   // e.g. "Every Saturday (term time)"
+    time:  "",   // e.g. "10:00am – 12:00pm"
+    venue: "",   // e.g. "Macclesfield Community Centre, SK10 1AA"
+    ages:  "",   // e.g. "Ages 5–14, beginners to advanced"
+    fees:  ""    // e.g. "£10 per month for members"
+  },
+
+  /* Sponsors & partners — the section stays hidden until at least one is added.
+     Put logo files in assets/img/sponsors/ (logo and url are optional). Example:
+     { name: "ABC Accountants", logo: "/assets/img/sponsors/abc.png", url: "https://abc.co.uk" }, */
+  sponsors: [
+  ],
 
   /* Shown in the footer, e.g. "Temple photos: R. Kumar" — leave "" to hide */
   photoCredit: "",

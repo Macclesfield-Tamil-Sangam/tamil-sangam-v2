@@ -15,14 +15,16 @@
 <body data-title="about">
 <div id="site-header"></div>
 <main>
-<section class="page-head" id="pageHead" style="--bg:url('/assets/img/photos/temple-inscription-wall.jpg')">
+<section class="page-head" id="pageHead" style="--bg:url('/assets/img/photos/temple-courtyard-hd.jpg')">
   <div class="wrap"><h1 data-t="about"></h1><p data-t="aboutTitle"></p></div>
 </section>
 <section>
   <div class="wrap about-grid" style="align-items:start">
     <div>
+      <span class="eyebrow" data-t="storyEyebrow"></span>
       <h2 class="sec-title" data-t="aboutTitle"></h2>
-      <p class="lead" data-t="aboutP1"></p>
+      <p class="lead" data-t="storyP1"></p>
+      <p class="lead" style="margin-top:12px" data-t="storyP2"></p>
       <p class="lead" style="margin-top:12px" data-t="aboutP2"></p>
       <div class="quote">
         <div class="tamil">யாதும் ஊரே யாவரும் கேளிர்</div>
@@ -30,24 +32,56 @@
       </div>
     </div>
     <div>
-      <img src="assets/img/photos/temple-courtyard-hd.jpg" alt="Thanjavur Big Temple courtyard" style="border-radius:14px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 60%;margin-bottom:26px">
-      <h3 class="sec-title" style="font-size:1.6rem" data-t="missionTitle"></h3>
-      <p class="lead" style="margin-bottom:18px" data-t="missionLead"></p>
-      <div class="pillars">
-        <div class="pillar"><div class="ic">🪔</div><h3 data-t="p1t"></h3><p data-t="p1d"></p></div>
-        <div class="pillar"><div class="ic">📚</div><h3 data-t="p2t"></h3><p data-t="p2d"></p></div>
-        <div class="pillar"><div class="ic">💃</div><h3 data-t="p3t"></h3><p data-t="p3d"></p></div>
-        <div class="pillar"><div class="ic">🤝</div><h3 data-t="p4t"></h3><p data-t="p4d"></p></div>
+      <img src="assets/img/photos/temple-inscription-wall.jpg" alt="Tamil inscriptions (kalvettu) on the Thanjavur Big Temple" style="border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover">
+      <div class="stats" style="margin-top:22px">
+        <div class="stat"><b id="statEvents">–</b><span data-t="statEvents"></span></div>
+        <div class="stat"><b id="statYears">–</b><span data-t="statYears"></span></div>
+        <div class="stat"><b>100%</b><span data-t="statVol"></span></div>
       </div>
     </div>
   </div>
+</section>
+
+<section class="alt">
   <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b id="statEvents">–</b><span data-t="statEvents"></span></div>
-      <div class="stat"><b id="statYears">–</b><span data-t="statYears"></span></div>
-      <div class="stat"><b>100%</b><span data-t="statVol"></span></div>
+    <div class="vm-grid">
+      <div class="vm"><div class="ic">🔭</div><h3 data-t="visionTitle"></h3><p data-t="visionText"></p></div>
+      <div class="vm"><div class="ic">🎯</div><h3 data-t="missionTitle2"></h3><p data-t="missionText"></p></div>
     </div>
-    <p class="center" style="margin-top:40px"><a class="btn" href="contact.html" data-t="joinUs"></a></p>
+    <h2 class="sec-title" style="margin-top:46px" data-t="objectivesTitle"></h2>
+    <ol class="objectives">
+      <li data-t="obj1"></li><li data-t="obj2"></li><li data-t="obj3"></li>
+      <li data-t="obj4"></li><li data-t="obj5"></li><li data-t="obj6"></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title" data-t="missionTitle"></h2>
+    <p class="lead" style="margin-bottom:22px" data-t="missionLead"></p>
+    <div class="pillars four">
+      <div class="pillar"><div class="ic">🪔</div><h3 data-t="p1t"></h3><p data-t="p1d"></p></div>
+      <div class="pillar"><div class="ic">📚</div><h3 data-t="p2t"></h3><p data-t="p2d"></p></div>
+      <div class="pillar"><div class="ic">💃</div><h3 data-t="p3t"></h3><p data-t="p3d"></p></div>
+      <div class="pillar"><div class="ic">🤝</div><h3 data-t="p4t"></h3><p data-t="p4d"></p></div>
+    </div>
+    <div class="kalvettu">
+      <img src="assets/img/photos/temple-inscription-closeup.jpg" alt="Tamil inscription (kalvettu) close-up" loading="lazy">
+      <div><span class="eyebrow">கல்வெட்டு · Kalvettu</span><h2 class="sec-title" data-t="kalvettuTitle"></h2><p class="lead" data-t="kalvettuCaption"></p></div>
+      <img src="assets/img/photos/temple-inscription-pillar.jpg" alt="Inscribed stone pillar with a shrine behind" loading="lazy">
+    </div>
+    <p class="center" style="margin-top:40px"><a class="btn" href="join.html" data-t="joinNow"></a> <a class="btn outline" href="volunteer.html" data-t="volunteerNav" style="margin-left:8px"></a></p>
+  </div>
+</section>
+
+<section class="alt hidden" id="sponsorsSec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-t="sponsorsEyebrow"></span><h2 class="sec-title" data-t="sponsorsTitle"></h2><p class="lead" data-t="sponsorsLead"></p></div>
+      <a class="link" href="contact.html?s=sponsor" data-t="becomeSponsor"></a>
+    </div>
+    <div class="sponsors" id="sponsors"></div>
   </div>
 </section>
 </main>

@@ -1,6 +1,7 @@
-/* About page: live counts from the database */
+/* About page: live counts from the database + sponsors */
 (function () {
-  const { db, yearOf, $ } = MTS;
+  const { db, yearOf, $, onLang, renderSponsors } = MTS;
+  onLang(renderSponsors);
   db(`events?select=starts_at&is_published=eq.true&starts_at=lt.${new Date().toISOString()}`)
     .then(rows => {
       $('#statEvents').textContent = rows.length + (rows.length ? '+' : '');

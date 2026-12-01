@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Classes | Macclesfield Tamil Sangam</title>
+<meta name="description" content="Macclesfield Tamil Sangam – bringing the Tamil community of Macclesfield and Cheshire together through culture, language, festivals and friendship.">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-title="tamilClasses">
+<div id="site-header"></div>
+<main>
+<section class="page-head" id="pageHead" style="--bg:url('/assets/img/photos/temple-inscription-closeup.jpg')">
+  <div class="wrap"><h1 data-t="classesTitle"></h1><p data-t="classesLead"></p></div>
+</section>
+<section>
+  <div class="wrap contact-grid" style="align-items:start">
+    <div>
+      <p class="lead" data-t="classesIntro"></p>
+      <h2 class="sec-title" style="font-size:1.6rem;margin-top:26px" data-t="learnTitle"></h2>
+      <ul class="ticks"><li data-t="learn1"></li><li data-t="learn2"></li><li data-t="learn3"></li><li data-t="learn4"></li><li data-t="learn5"></li></ul>
+      <div class="box class-details">
+        <h3 data-t="classDetails"></h3>
+        <dl id="classInfo"></dl>
+        <p class="note" data-t="classesNote"></p>
+      </div>
+    </div>
+    <form class="box" name="tamil-classes" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="classForm">
+      <input type="hidden" name="form-name" value="tamil-classes">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <h3 data-t="classFormTitle"></h3>
+      <label for="cp" data-t="parentName"></label><input id="cp" name="parent_name" required autocomplete="name">
+      <div class="row">
+        <div><label for="ce" data-t="fEmail"></label><input id="ce" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="ct" data-t="fPhone"></label><input id="ct" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="row">
+        <div><label for="cn" data-t="childName"></label><input id="cn" name="child_name" required></div>
+        <div><label for="ca" data-t="childAge"></label><input id="ca" name="child_age" type="number" min="3" max="18" required></div>
+      </div>
+      <label for="cl" data-t="tamilLevel"></label>
+      <select id="cl" name="tamil_level">
+        <option value="Complete beginner" data-t="lvl1"></option>
+        <option value="Understands some Tamil" data-t="lvl2"></option>
+        <option value="Speaks Tamil, learning to read and write" data-t="lvl3"></option>
+        <option value="Reads and writes some Tamil" data-t="lvl4"></option>
+      </select>
+      <label for="cm" data-t="anything"></label><textarea id="cm" name="message" rows="3"></textarea>
+      <button class="btn" type="submit" id="csend" data-t="sendRegister"></button>
+      <div class="form-msg hidden" id="cmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/tamil-classes.js"></script>
+</body>
+</html>
