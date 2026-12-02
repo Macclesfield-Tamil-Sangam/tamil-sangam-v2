@@ -38,9 +38,11 @@
       save({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_at: +h.get('expires_at') || Math.floor(Date.now() / 1000) + 3600, user: null });
       recovery = h.get('type') === 'recovery';
       history.replaceState(null, '', location.pathname + location.search);
-    } else if (h.get('error_description')) {
-      sessionStorage.setItem('mts-auth-error', h.get('error_description'));
+    } else if (h.get('error_description') || h.get('error')) {
+      const expired = /expired|invalid|otp/i.test((h.get('error_code') || '') + ' ' + (h.get('error_description') || ''));
+      sessionStorage.setItem('mts-auth-error', expired ? 'LINK_EXPIRED' : (h.get('error_description') || h.get('error')));
       history.replaceState(null, '', location.pathname + location.search);
+      if (expired && !/login\.html$/.test(location.pathname)) location.replace('/login.html?reset=1');
     }
   })();
 
