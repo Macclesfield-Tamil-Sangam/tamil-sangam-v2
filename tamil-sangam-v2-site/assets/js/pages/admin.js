@@ -31,7 +31,7 @@
 
   /* ---------- page shell ---------- */
   function shell(inner) {
-    const tabs = [['events', '📅 Events & tickets'], ['bookings', '🎟 Bookings'], ['photos', '📷 Photos'], ['members', '👥 Members']];
+    const tabs = [['events', '📅 Events & tickets'], ['bookings', '🎟 Bookings'], ['photos', '📷 Photos'], ['news', '📢 Announcements'], ['members', '👥 Members']];
     box.innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="pane">${inner || ''}</div>`;
     $$('.tabs button', box).forEach(b => b.onclick = () => { tab = b.dataset.tab; selEvent = ''; history.replaceState(null, '', '#' + tab); show(); });
   }
@@ -41,6 +41,7 @@
       if (tab === 'events') await eventsTab();
       else if (tab === 'bookings') await bookingsTab();
       else if (tab === 'photos') await photosTab();
+      else if (tab === 'news') await newsTab();
       else if (tab === 'members') await membersTab();
     } catch (err) { console.error(err); $('#pane').innerHTML = `<div class="state error">Something went wrong: ${esc(err.message)}</div>`; }
   }
@@ -292,12 +293,74 @@
     $$('[data-role]').forEach(s => s.onchange = () => patch(s.dataset.role, { role: s.value }));
   }
 
+  /* ---------- ANNOUNCEMENTS ---------- */
+  async function newsTab() {
+    let list;
+    try { list = await api('announcements?select=*&order=pinned.desc,created_at.desc'); }
+    catch (err) {
+      if (/announcements/.test(err.message)) { $('#pane').innerHTML = `<div class="state error">The announcements table isn't set up yet. Run <b>supabase/05_announcements.sql</b> in Supabase → SQL Editor, then refresh this page.</div>`; return; }
+      throw err;
+    }
+    const now = new Date().toISOString();
+    const state = a => !a.is_published ? '<span class="pill pending">Hidden</span>' : a.expires_at && a.expires_at < now ? '<span class="pill">Expired</span>' : '<span class="pill approved">Live</span>';
+    $('#pane').innerHTML = `
+      <div class="toolbar"><button class="btn" id="newAnn">+ New announcement</button></div>
+      <p class="note" style="margin-bottom:14px">Live announcements appear on the home page (newest 4, pinned first). Set an <b>end date</b> so old news disappears by itself.</p>
+      <div id="annForm"></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Posted</th><th>Announcement</th><th>Status</th><th>Ends</th><th></th></tr></thead><tbody>
+      ${list.map(a => `<tr>
+        <td>${fmtDate(a.created_at)}</td>
+        <td>${a.pinned ? '📌 ' : ''}<b>${esc(a.title_en)}</b>${a.title_ta ? `<br><small style="color:var(--muted)">${esc(a.title_ta)}</small>` : ''}</td>
+        <td>${state(a)}</td><td>${a.expires_at ? fmtDate(a.expires_at) : '—'}</td>
+        <td style="white-space:nowrap"><button class="btn sm plain" data-edit="${a.id}">Edit</button> <button class="btn sm danger" data-del="${a.id}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">No announcements yet.</td></tr>'}
+      </tbody></table></div>`;
+    $('#newAnn').onclick = () => annForm(null);
+    $$('[data-edit]').forEach(b => b.onclick = () => annForm(list.find(a => a.id === b.dataset.edit)));
+    $$('[data-del]').forEach(b => b.onclick = async () => {
+      const a = list.find(x => x.id === b.dataset.del);
+      if (!confirm(`Delete "${a.title_en}"? This can't be undone.`)) return;
+      try { await api(`announcements?id=eq.${a.id}`, { method: 'DELETE' }); show(); } catch (err) { alertBox(err.message); }
+    });
+  }
+  function annForm(a) {
+    a = a || { is_published: true, pinned: false };
+    const v = k => esc(a[k] || '');
+    $('#annForm').innerHTML = `<form class="box adm-form" id="af" style="margin-bottom:22px">
+      <h3>${a.id ? 'Edit announcement' : 'New announcement'}</h3>
+      <div class="row"><div><label>Title (English) *</label><input id="a_te" required maxlength="140" value="${v('title_en')}"></div>
+        <div><label>Title (Tamil)</label><input id="a_tt" maxlength="140" value="${v('title_ta')}"></div></div>
+      <div class="row"><div><label>Message (English)</label><textarea id="a_be" rows="4">${v('body_en')}</textarea></div>
+        <div><label>Message (Tamil)</label><textarea id="a_bt" rows="4">${v('body_ta')}</textarea></div></div>
+      <div class="row"><div><label>"Read more" link (optional)</label><input id="a_ln" placeholder="https://… or /events.html" value="${v('link')}"></div>
+        <div><label>End date (optional — hidden after this)</label><input id="a_ex" type="date" value="${a.expires_at ? a.expires_at.slice(0, 10) : ''}"></div></div>
+      <label class="check"><input type="checkbox" id="a_pub" ${a.is_published ? 'checked' : ''}> Show on the website</label>
+      <label class="check"><input type="checkbox" id="a_pin" ${a.pinned ? 'checked' : ''}> 📌 Pin to the top</label>
+      <button class="btn" type="submit">Save</button> <button class="btn plain" type="button" id="a_cancel">Cancel</button>
+      <div class="form-msg hidden" id="a_msg"></div></form>`;
+    $('#a_cancel').onclick = () => { $('#annForm').innerHTML = ''; };
+    $('#af').onsubmit = async e => {
+      e.preventDefault();
+      const msg = $('#a_msg'), link = $('#a_ln').value.trim();
+      if (!$('#a_te').value.trim()) return toast(msg, 'Please add an English title.', false);
+      if (link && !/^(https?:\/\/|\/)/.test(link)) return toast(msg, 'The link should start with https:// or /', false);
+      const ex = $('#a_ex').value;
+      const body = { title_en: $('#a_te').value.trim(), title_ta: $('#a_tt').value.trim() || null, body_en: $('#a_be').value.trim() || null, body_ta: $('#a_bt').value.trim() || null,
+        link: link || null, expires_at: ex ? new Date(ex + 'T23:59:59').toISOString() : null, is_published: $('#a_pub').checked, pinned: $('#a_pin').checked };
+      try {
+        if (a.id) await api(`announcements?id=eq.${a.id}`, { method: 'PATCH', body });
+        else await api('announcements', { method: 'POST', body });
+        show();
+      } catch (err) { toast(msg, err.message, false); }
+    };
+    $('#a_te').focus();
+  }
+
   /* ---------- start ---------- */
   (async () => {
     try { me = await A.profile(true); } catch (e) { me = null; }
     if (!me) { box.innerHTML = `<div class="state empty">Please log in with a committee account.<br><br><a class="btn" href="/login.html?next=/admin.html">Log in</a></div>`; return; }
     if (!A.isStaff(me)) { box.innerHTML = `<div class="state empty">Your account (${esc(me.email)}) doesn't have admin access. Ask an admin to give you the <b>editor</b> or <b>admin</b> role.</div>`; return; }
-    const h = location.hash.slice(1); if (['events', 'bookings', 'photos', 'members'].includes(h)) tab = h;
+    const h = location.hash.slice(1); if (['events', 'bookings', 'photos', 'news', 'members'].includes(h)) tab = h;
     show();
   })();
 })();

@@ -11,12 +11,17 @@
     if (state === 'loading') return box.innerHTML = loadingBox();
     if (state === 'error') return box.innerHTML = errorBox();
     if (state === 'out') return box.innerHTML = `<div class="state empty">${t('pleaseLogin')}<br><br><a class="btn" href="/login.html?next=/account.html">${t('logIn')}</a></div>`;
-    box.innerHTML = `
-      ${A.recovery ? `<form class="box" id="pwForm" style="margin-bottom:28px;border-color:var(--gold)">
+    if (A.recovery) {
+      box.innerHTML = `<div style="max-width:520px;margin:auto"><form class="box" id="pwForm" style="border-color:var(--gold)">
           <h3>${t('setNewPassword')}</h3>
           <label for="np">${t('newPassword')} <small>(${t('passwordHint')})</small></label><input id="np" type="password" minlength="8" required autocomplete="new-password">
           <label for="np2">${t('confirmPassword')}</label><input id="np2" type="password" minlength="8" required autocomplete="new-password">
-          <button class="btn" type="submit" id="pwBtn">${t('savePassword')}</button><div class="form-msg hidden" id="pwMsg" role="status"></div></form>` : ''}
+          <button class="btn" type="submit" id="pwBtn">${t('savePassword')}</button><div class="form-msg hidden" id="pwMsg" role="status"></div></form></div>`;
+      bindPw();
+      return;
+    }
+    box.innerHTML = `
+
       <div class="acc-grid">
         <div>
           <form class="box" id="detForm">
@@ -55,7 +60,9 @@
       } catch (err) { console.error(err); m.textContent = t('fError'); m.className = 'form-msg err'; }
     };
     $('#outBtn').onclick = async () => { await A.signOut(); location.href = '/'; };
-    if ($('#pwForm')) $('#pwForm').onsubmit = async e => {
+  }
+  function bindPw() {
+    $('#pwForm').onsubmit = async e => {
       e.preventDefault();
       const m = $('#pwMsg'), pw = $('#np').value, pw2 = $('#np2').value;
       if (pw.length < 8) { m.textContent = t('weakPassword'); m.className = 'form-msg err'; return; }
@@ -63,8 +70,8 @@
       $('#pwBtn').disabled = true;
       try {
         await A.setPassword(pw);
-        $('#pwForm').innerHTML = `<h3>✅ ${t('passwordChanged')}</h3><p style="color:var(--muted)">${t('passwordChangedHelp')}</p>`;
-        $('#pwForm').style.borderColor = '#bfe3cb'; $('#pwForm').style.background = '#eaf6ee';
+        await A.signOut();
+        location.replace('/login.html?changed=1');
       } catch (err) {
         console.error(err); $('#pwBtn').disabled = false;
         m.textContent = /different|same/i.test(err.message) ? t('samePassword') : t('fError'); m.className = 'form-msg err';
